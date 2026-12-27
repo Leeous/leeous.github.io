@@ -178,7 +178,7 @@ export default function AboutPage() {
           {!tracksLoading && recentTracks.length > 0 && (
             <ul className='spotify-track-list'>
               {recentTracks.map((track, index) => (
-                <li key={`${track.name}-${track.artist}-${track.playedAt}`}>
+                <li key={`${track.name}-${track.artist}-${track.addedAt ?? track.playedAt ?? index}`}>
                   <a href={track.url ?? '#'} target='_blank' rel='noopener noreferrer'>
                     <span className={`spotify-vinyl${index === 0 ? ' spotify-vinyl--spinning' : ''}`}>
                       {track.albumArt ? (
